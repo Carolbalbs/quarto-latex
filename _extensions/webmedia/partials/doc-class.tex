@@ -3,7 +3,12 @@
 %% trocar titulo, evento ou ano.
 \documentclass[$if(webmedia.format)$$webmedia.format$$else$sigconf$endif$$for(classoption)$,$classoption$$endfor$]{webmedia}
 
-\usepackage{lmodern}
+%% A classe ja escolhe as fontes (Libertine + newtxmath). O Pandoc carrega
+%% `lmodern` depois dela, o que apaga o `+` e os parenteses das formulas; aqui
+%% o pacote e marcado como ja carregado, para ser ignorado.
+\makeatletter
+\@namedef{ver@lmodern.sty}{}
+\makeatother
 \usepackage{hyperref}
 %% O idioma (babel/polyglossia) e configurado pelo proprio Quarto a partir de `lang:`.
 
